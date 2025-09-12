@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
+import emailjs from "@emailjs/browser"
 
 const Port = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -25,7 +26,32 @@ const Port = () => {
     window.addEventListener("resize", handleResize)
     return () => window.removeEventListener("resize", handleResize)
   }, [])
+  
+  const form = useRef()
 
+  const sendEmail = (e) => {
+    e.preventDefault()
+
+    emailjs
+      .sendForm(
+        "service_zlt45t6",   // from EmailJS dashboard
+        "template_cudr49c",  // from EmailJS template
+        form.current,
+        "bLtK9ngVqi0jwa7qj"    // from EmailJS account (public key)
+      )
+      .then(
+        (result) => {
+          console.log("Message Sent ✅", result.text)
+          alert("Message sent successfully!")
+          form.current.reset()
+        },
+        (error) => {
+          console.log("Error ❌", error.text)
+          alert("Something went wrong, please try again.")
+        }
+      )
+    }
+  
   return (
     <div className="bg-white text-black">
       {/* Navbar */}
@@ -332,29 +358,39 @@ const Port = () => {
           </div>
 
           {/* Right Form */}
-          <form className="flex flex-col gap-6 md:w-1/2">
-            <input
-              type="text"
-              placeholder="Name"
-              className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
-            />
-            <textarea
-              placeholder="Type your message here..."
-              rows={6}
-              className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
-            />
-            <button
-              type="submit"
-              className="px-10 py-4 bg-zinc-800 text-white text-xl font-semibold rounded-md hover:bg-zinc-900 transition"
-            >
-              Submit
-            </button>
-          </form>
+          <form
+      ref={form}
+      onSubmit={sendEmail}
+      className="flex flex-col gap-6 md:w-1/2"
+    >
+      <input
+        type="text"
+        name="name"
+        placeholder="Name"
+        required
+        className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 font-normal font-['Epilogue'] text-base rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required
+        className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 font-normal font-['Epilogue'] text-base rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
+      />
+      <textarea
+        name="message"
+        placeholder="Type your message here..."
+        rows={6}
+        required
+        className="w-full px-6 py-4 bg-zinc-100 text-zinc-800 font-normal font-['Epilogue'] text-base rounded-md focus:outline-none focus:ring-2 focus:ring-zinc-300"
+      />
+      <button
+        type="submit"
+        className="px-10 py-4 bg-zinc-800 text-white text-xl font-semibold font-['Epilogue'] rounded-md hover:bg-zinc-900 transition"
+      >
+        Submit
+      </button>
+    </form>
         </div>
       </section>
 
