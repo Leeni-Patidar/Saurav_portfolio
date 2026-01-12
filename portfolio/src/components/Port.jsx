@@ -219,6 +219,8 @@ const Port = () => {
             { title: "IRCTC App Redesign", meta: "— Case Study", img: "/work5.png", link: "https://www.figma.com/design/Nfeh2QeMLir5LRb1iFizW8/irctc?node-id=5-3426" },
             { title: "Blooming Basket", meta: "— Website", img: "/work6.png", link: "https://www.figma.com/design/UJ4qDTUsjVdEFGvbHyQzgL/Untitled?node-id=4-3385&t=wkpmVdCACNFVhxqc-1" }, 
             { title: "Graphic", meta: "— Website", img: "/work7.png", link: "https://www.figma.com/design/HkUeT3YAqeUgkWif5mgMM5/Graphic-designs?node-id=0-1" },
+            { title: "Macr government", meta: "— Website", img: "/work8.png", link: "https://www.figma.com/make/HEaAdWoT7tCJsY9nWylWem/Government-Health-Portal-UI-UX?p=f&fullscreen=1" },
+            { title: "Medicaps App", meta: "— Case study", img: "/work9.png", link: "https://www.figma.com/design/5tfwiVmgnzRqfB8MRIUARv/Medicaps-app?node-id=0-1&p=f" },
           ].map((card, i) => (
             <a key={i} href={card.link} target="_blank" rel="noopener noreferrer">
               <motion.figure
